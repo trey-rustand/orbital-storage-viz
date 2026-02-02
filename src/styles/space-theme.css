@@ -1,0 +1,306 @@
+/* Orbital Storage Viz - Space Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+@import './animations.css';
+
+:root {
+  /* Color palette - Deep space */
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #12121a;
+  --color-bg-panel: rgba(15, 15, 25, 0.9);
+  --color-bg-panel-hover: rgba(25, 25, 40, 0.95);
+  
+  --color-border: rgba(100, 150, 255, 0.15);
+  --color-border-active: rgba(100, 200, 255, 0.4);
+  
+  --color-text-primary: #e8f0ff;
+  --color-text-secondary: #8899bb;
+  --color-text-muted: #556688;
+  
+  /* Orbital tier colors */
+  --color-geo: #00ffcc;
+  --color-geo-glow: rgba(0, 255, 204, 0.3);
+  --color-meo: #ff9500;
+  --color-meo-glow: rgba(255, 149, 0, 0.3);
+  --color-leo: #4da6ff;
+  --color-leo-glow: rgba(77, 166, 255, 0.3);
+  
+  /* Status colors */
+  --color-active: #00ff88;
+  --color-warning: #ffaa00;
+  --color-error: #ff4466;
+  --color-info: #00aaff;
+  
+  /* Data flow */
+  --color-upload: #00ff88;
+  --color-download: #ff6600;
+  --color-cache-hit: #00ffcc;
+  --color-cache-miss: #ff4466;
+  
+  /* Typography */
+  --font-display: 'Orbitron', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+/* Cesium widget overrides */
+.cesium-widget-credits {
+  display: none !important;
+}
+
+.cesium-viewer-bottom {
+  display: none !important;
+}
+
+/* Panel styles */
+.panel {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.panel-header {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn:hover {
+  background: var(--color-bg-panel-hover);
+  border-color: var(--color-border-active);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-geo), #00aa88);
+  border-color: transparent;
+  color: #000;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 20px var(--color-geo-glow);
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+/* Stats display */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.stat-label {
+  font-size: 10px;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.stat-value.geo { color: var(--color-geo); }
+.stat-value.meo { color: var(--color-meo); }
+.stat-value.leo { color: var(--color-leo); }
+
+/* Tier badges */
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tier-badge.geo {
+  background: var(--color-geo-glow);
+  color: var(--color-geo);
+  border: 1px solid var(--color-geo);
+}
+
+.tier-badge.meo {
+  background: var(--color-meo-glow);
+  color: var(--color-meo);
+  border: 1px solid var(--color-meo);
+}
+
+.tier-badge.leo {
+  background: var(--color-leo-glow);
+  color: var(--color-leo);
+  border: 1px solid var(--color-leo);
+}
+
+/* Progress bars */
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--color-bg-secondary);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width var(--transition-base);
+}
+
+.progress-fill.geo { background: var(--color-geo); }
+.progress-fill.meo { background: var(--color-meo); }
+.progress-fill.leo { background: var(--color-leo); }
+
+/* Slider controls */
+.slider-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.slider-control label {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.slider-control input[type="range"] {
+  width: 100%;
+  height: 4px;
+  background: var(--color-bg-secondary);
+  border-radius: 2px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.slider-control input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--color-geo);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--color-geo-glow);
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 10px currentColor; }
+  50% { box-shadow: 0 0 25px currentColor; }
+}
+
+@keyframes dataFlow {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+/* Utility classes */
+.text-geo { color: var(--color-geo); }
+.text-meo { color: var(--color-meo); }
+.text-leo { color: var(--color-leo); }
+.text-active { color: var(--color-active); }
+.text-warning { color: var(--color-warning); }
+.text-error { color: var(--color-error); }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+

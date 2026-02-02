@@ -1,0 +1,22 @@
+{
+  "name": "orbital-storage-viz",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "cesium": "^1.137.0",
+    "pinia": "^3.0.4",
+    "satellite.js": "^6.0.1",
+    "vite-plugin-cesium": "^1.2.23",
+    "vue": "^3.5.24"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "vite": "^7.2.4"
+  }
+}

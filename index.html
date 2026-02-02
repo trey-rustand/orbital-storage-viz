@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbital Storage Viz | Space Data Center Architecture</title>
+    <meta name="description" content="Interactive 3D visualization of orbital data center architecture with multi-tier storage, CDN edge caching, and real-time orbital mechanics." />
+    <style>
+      /* Critical CSS for immediate render */
+      html, body, #app {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #0a0a0f;
+        color: #e8f0ff;
+        font-family: 'Space Mono', monospace;
+      }
+      
+      /* Loading state */
+      .loading-screen {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #0a0a0f;
+        z-index: 9999;
+      }
+      
+      .loading-logo {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #00ffcc;
+        margin-bottom: 24px;
+        letter-spacing: 0.1em;
+      }
+      
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(100, 150, 255, 0.15);
+        border-top-color: #00ffcc;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      .loading-text {
+        margin-top: 16px;
+        font-size: 12px;
+        color: #556688;
+      }
+      
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Loading screen (replaced by Vue app) -->
+      <div class="loading-screen">
+        <div class="loading-logo">ORBITAL STORAGE</div>
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Initializing orbital mechanics...</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
